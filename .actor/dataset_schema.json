@@ -1,0 +1,47 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": { "type": "string" },
+            "status": { "type": "string", "enum": ["read", "no-text", "low-confidence", "failed", "skipped-type", "skipped-size", "skipped-limit"] },
+            "page": { "type": "integer" },
+            "pageCount": { "type": "integer" },
+            "method": { "type": "string", "enum": ["pdf-text", "ocr"] },
+            "text": { "type": "string" },
+            "confidence": { "type": "integer" },
+            "words": { "type": "integer" },
+            "width": { "type": "integer" },
+            "height": { "type": "integer" },
+            "seconds": { "type": "number" },
+            "note": { "type": "string" },
+            "itemNumber": { "type": "integer" },
+            "field": { "type": "string" },
+            "contentType": { "type": "string" },
+            "statusCode": { "type": "integer" },
+            "errorCode": { "type": "string" },
+            "error": { "type": "string" }
+        },
+        "required": ["url", "status"],
+        "additionalProperties": true
+    },
+    "views": {
+        "overview": {
+            "title": "Text",
+            "transformation": { "fields": ["status", "page", "text", "method", "confidence", "url", "note", "error"] },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "status": { "label": "Status" },
+                    "page": { "label": "PDF page", "format": "number" },
+                    "text": { "label": "Text" },
+                    "method": { "label": "How it was read" },
+                    "confidence": { "label": "Engine confidence", "format": "number" },
+                    "url": { "label": "Source link", "format": "link" },
+                    "note": { "label": "Note" },
+                    "error": { "label": "Problem" }
+                }
+            }
+        }
+    }
+}

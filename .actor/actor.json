@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "pdf-image-ocr",
+    "title": "PDF & Image to Text OCR (Bulk)",
+    "description": "Get the text from PDFs and images, from links or any scraper dataset. Typed PDF pages use their stored text; scans, photos and screenshots are read with OCR in English. No API key needed. One row per page. Pages with no readable text and failed files are free.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "defaultMemoryMbytes": 2048,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md"
+}

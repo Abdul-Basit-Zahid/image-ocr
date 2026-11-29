@@ -1,0 +1,24 @@
+{
+    "name": "image-ocr",
+    "version": "0.1.0",
+    "description": "Get the text from PDFs and images in bulk.",
+    "type": "module",
+    "main": "src/main.js",
+    "engines": {
+        "node": ">=22.2"
+    },
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "node --test \"test/*.test.js\""
+    },
+    "author": "",
+    "license": "ISC",
+    "private": true,
+    "dependencies": {
+        "@hyzyla/pdfium": "3.0.0",
+        "@tesseract.js-data/eng": "1.0.0",
+        "apify": "3.8.0",
+        "sharp": "^0.35.5",
+        "tesseract.js": "6.0.1"
+    }
+}

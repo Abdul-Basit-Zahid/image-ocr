@@ -1,0 +1,89 @@
+{
+    "title": "PDF & Image to Text OCR",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "Image and PDF links",
+            "type": "array",
+            "description": "Direct links to images or PDF files, one per line. You can use this instead of a dataset, or with one. The word sample reads a test picture that comes with the Actor.",
+            "editor": "stringList",
+            "prefill": [
+                "sample"
+            ]
+        },
+        "datasetId": {
+            "title": "Dataset with file links",
+            "type": "string",
+            "description": "Read the images and PDFs linked in a dataset, for example a scraper's results. File links are found automatically, including in nested fields. As an integration, use {{resource.defaultDatasetId}}.",
+            "editor": "resourcePicker",
+            "resourceType": "dataset",
+            "resourcePermissions": [
+                "READ"
+            ]
+        },
+        "urlFields": {
+            "title": "Fields with file links",
+            "type": "array",
+            "description": "Leave empty to find links automatically. Or name the dataset fields to use, for example \"images\" or \"documents.pdf\".",
+            "editor": "stringList"
+        },
+        "layout": {
+            "title": "Page layout",
+            "type": "string",
+            "editor": "select",
+            "description": "Used when text is read from a picture. \"Automatic\" suits pages, letters and columns. Choose \"One block\" for receipts, price lists and simple tables, so each line stays together.",
+            "enum": [
+                "auto",
+                "block"
+            ],
+            "enumTitles": [
+                "Automatic (pages and columns)",
+                "One block (receipts and tables)"
+            ],
+            "default": "auto",
+            "sectionCaption": "Reading"
+        },
+        "pdfMode": {
+            "title": "PDF text",
+            "type": "string",
+            "editor": "select",
+            "description": "Typed PDFs store their text, which is exact and quick to copy. Choose \"Always read the page picture\" if that text comes out wrong, or if pictures inside a page hold text you need.",
+            "enum": [
+                "auto",
+                "ocr"
+            ],
+            "enumTitles": [
+                "Use the stored text where it can (recommended)",
+                "Always read the page picture (OCR)"
+            ],
+            "default": "auto",
+            "sectionCaption": "PDF files"
+        },
+        "maxPagesPerPdf": {
+            "title": "Most pages per PDF",
+            "type": "integer",
+            "description": "Only the first pages of each PDF are read, up to this number. Each page that is read is charged.",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 50
+        },
+        "maxFileSizeMb": {
+            "title": "Largest file (MB)",
+            "type": "integer",
+            "description": "Larger files are skipped and not charged.",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20,
+            "sectionCaption": "Limits"
+        },
+        "maxFiles": {
+            "title": "Max links",
+            "type": "integer",
+            "description": "Try at most this many different links. 0 means all, up to 20,000 per run.",
+            "minimum": 0,
+            "maximum": 20000,
+            "default": 0
+        }
+    }
+}

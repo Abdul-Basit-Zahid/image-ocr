@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Text from PDFs and images",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Text, one row per page",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        }
+    }
+}
